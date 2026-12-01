@@ -5,13 +5,21 @@
   const status = panel.querySelector('[role="status"]');
   const submit = form.querySelector('button[type="submit"]');
   toggle.href = '#website-request-panel';
-  toggle.addEventListener('click', event => {
-    event.preventDefault();
-    panel.hidden = !panel.hidden;
+  function showPanel(open) {
+    panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(!panel.hidden));
     toggle.dataset.goal = panel.hidden ? 'website_request_open' : 'website_request_close';
     toggle.textContent = panel.hidden ? 'Обсудить сайт с Артемом' : 'Свернуть форму';
-    if (!panel.hidden) form.elements.contact.focus();
+    if (open) form.elements.contact.focus();
+  }
+  toggle.addEventListener('click', event => {
+    event.preventDefault();
+    showPanel(panel.hidden);
+  });
+  document.getElementById('website-header-link').addEventListener('click', event => {
+    event.preventDefault();
+    showPanel(true);
+    document.getElementById('website').scrollIntoView({ block: 'start', behavior: 'instant' });
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();

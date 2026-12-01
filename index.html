@@ -50,12 +50,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  .web-offer{padding:28px 0 32px}
-  .web-offer-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;border-top:1px solid var(--ice-deep)}
-  .web-offer-row h2{font-size:clamp(24px,3vw,34px)}
-  .web-offer-row p{margin:8px 0 0;max-width:62ch;color:var(--muted)}
-  .web-offer-row .btn{flex-shrink:0;justify-content:center;text-align:center}
-  .web-panel{max-width:620px;margin-top:22px}
+  .web-offer{margin-top:16px;border-top:1px solid var(--line2);padding-top:8px}
+  .web-offer-row{display:flex;align-items:baseline;gap:0 12px;flex-wrap:wrap}
+  .web-offer-row h2{margin:0;color:var(--muted);font:500 15px/1.5 'Inter',sans-serif;letter-spacing:normal}
+  .web-offer-link,.nav-website{color:var(--ice-hi);text-underline-offset:4px}
+  .web-offer-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;text-decoration:underline}
+  .nav-website{display:none}
+  .web-panel{max-width:620px;margin-top:8px}
+  .web-panel>p:first-child{margin:0 0 16px;color:var(--muted)}
   .web-form{display:grid;gap:8px;font-size:16px}
   .web-form label:not(:first-child){margin-top:8px}
   .web-form small,.web-consent{color:var(--muted);font-size:14px}
@@ -69,7 +71,13 @@
   .web-consent a,.web-actions a{color:var(--ice-hi);text-decoration:underline;text-underline-offset:3px}
   .web-status:empty{margin:0}
   .web-offer :focus-visible{outline:2px solid var(--ice-hi);outline-offset:3px}
-  @media(max-width:720px){.web-offer-row{flex-direction:column;align-items:stretch;gap:16px}.web-actions{gap:12px}}
+  @media(max-width:760px){
+    .nav .nav-website{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;white-space:nowrap;font-size:14px;font-weight:600}
+    .nav .nav-website:hover,.nav .nav-website:focus-visible{text-decoration:underline}
+    .nav .nav-website+.burger{margin-left:0}
+    #hdr .nav{gap:12px}
+    .web-actions{gap:12px}
+  }
   :root{
     --bg:#07080A; --bg2:#0C1116; --card:#10161B; --card2:#141C23;
     --line:#1C2A33; --line2:#243541;
@@ -696,6 +704,7 @@
 <header id="hdr">
   <div class="wrap nav">
     <a href="#top" class="brand" aria-label="ВАРГИ — главная"><span class="mark">❅</span> <span class="vargi-wordmark">В<span class="vargi-letter-ice">А</span>Р<span class="vargi-letter-ice">Г</span>И</span></a>
+    <a class="nav-website" id="website-header-link" href="#website" data-goal="website_request_header_open">Разработка сайтов</a>
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="links">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
@@ -732,6 +741,24 @@
         <a href="#roster" class="btn">Познакомиться со стаей</a>
         <a href="/training-plan/" class="btn ghost" data-goal="hero_training_click">Обсудить подготовку →</a>
       </div>
+      <section id="website" class="web-offer" aria-labelledby="web-offer-title">
+        <div class="web-offer-row">
+          <h2 id="web-offer-title">Понравился сайт ВАРГИ?</h2>
+          <a id="website-request-toggle" class="web-offer-link" href="https://t.me/TomMurman" aria-expanded="false" aria-controls="website-request-panel" data-goal="website_request_open">Обсудить сайт с Артемом</a>
+        </div>
+        <div id="website-request-panel" class="web-panel" hidden>
+          <p>Я Артем Грязев, создатель этого сайта. Разработаю сайт для твоего проекта — с каталогом, записью или приёмом заявок.</p>
+          <form class="web-form ym-hide-content" data-clarity-mask="true">
+            <label for="web-contact">Как с тобой связаться?</label>
+            <input id="web-contact" name="contact" type="text" required maxlength="100" placeholder="Телефон или @username в Telegram" autocapitalize="off" spellcheck="false">
+            <label for="web-project">Для какого проекта нужен сайт? <small>Необязательно</small></label>
+            <textarea id="web-project" name="project" maxlength="1500" rows="3"></textarea>
+            <label class="web-consent"><input name="consent" type="checkbox" required> <span>Соглашаюсь на обработку данных для ответа на заявку согласно <a href="/privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a>.</span></label>
+            <div class="web-actions"><button class="btn" type="submit">Отправить заявку</button><a href="https://t.me/TomMurman" target="_blank" rel="noopener">Написать Артему в Telegram</a></div>
+          </form>
+          <p class="web-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
     </div>
   </div>
 </section>
@@ -988,29 +1015,7 @@
   </div>
 </section>
 
-<section id="website" class="web-offer" aria-labelledby="web-offer-title">
-  <div class="wrap">
-    <div class="web-offer-row">
-      <div>
-        <h2 id="web-offer-title">Понравился сайт ВАРГИ?</h2>
-        <p>Я Артем Грязев, создатель этого сайта. Разработаю сайт для твоего проекта — с каталогом, записью или приёмом заявок.</p>
-      </div>
-      <a id="website-request-toggle" class="btn ghost" href="https://t.me/TomMurman" aria-expanded="false" aria-controls="website-request-panel" data-goal="website_request_open">Обсудить сайт с Артемом</a>
-    </div>
-    <div id="website-request-panel" class="web-panel" hidden>
-      <form class="web-form ym-hide-content" data-clarity-mask="true">
-        <label for="web-contact">Как с тобой связаться?</label>
-        <input id="web-contact" name="contact" type="text" required maxlength="100" placeholder="Телефон или @username в Telegram" autocapitalize="off" spellcheck="false">
-        <label for="web-project">Для какого проекта нужен сайт? <small>Необязательно</small></label>
-        <textarea id="web-project" name="project" maxlength="1500" rows="3"></textarea>
-        <label class="web-consent"><input name="consent" type="checkbox" required> <span>Соглашаюсь на обработку данных для ответа на заявку согласно <a href="/privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a>.</span></label>
-        <div class="web-actions"><button class="btn" type="submit">Отправить заявку</button><a href="https://t.me/TomMurman" target="_blank" rel="noopener">Написать Артему в Telegram</a></div>
-      </form>
-      <p class="web-status" role="status" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-<script src="/assets/website-request.js" defer></script>
+<script src="/assets/website-request.js?v=20261201-hero" defer></script>
 
 <!-- ===== FOOTER ===== -->
 <footer id="contacts">
