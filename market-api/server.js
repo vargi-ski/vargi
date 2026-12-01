@@ -1,4 +1,5 @@
 import express from 'express';
+import { websiteRequestHandler } from './website-requests.js';
 import cors from 'cors';
 import multer from 'multer';
 import { rateLimit } from 'express-rate-limit';
@@ -97,6 +98,18 @@ const limiter = rateLimit({
   }
 });
 app.use('/submit', limiter);
+
+app.post('/website-requests', rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 6,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Слишком много попыток. Попробуй через 15 минут или напиши в Telegram.' }
+}), websiteRequestHandler(async text => {
+  const config = await telegramConfig();
+  if (!Number.isSafeInteger(config?.chatId) || config.chatId <= 0) throw new Error('private_chat_required');
+  return telegramApi('sendMessage', { chat_id: config.chatId, text, disable_web_page_preview: true });
+}));
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,

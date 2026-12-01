@@ -50,6 +50,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  .web-offer{padding:28px 0 32px}
+  .web-offer-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;border-top:1px solid var(--ice-deep)}
+  .web-offer-row h2{font-size:clamp(24px,3vw,34px)}
+  .web-offer-row p{margin:8px 0 0;max-width:62ch;color:var(--muted)}
+  .web-offer-row .btn{flex-shrink:0;justify-content:center;text-align:center}
+  .web-panel{max-width:620px;margin-top:22px}
+  .web-form{display:grid;gap:8px;font-size:16px}
+  .web-form label:not(:first-child){margin-top:8px}
+  .web-form small,.web-consent{color:var(--muted);font-size:14px}
+  .web-form input[type=text],.web-form textarea{width:100%;padding:11px 14px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+  .web-form textarea{resize:vertical}
+  .web-consent,.web-actions{display:flex;align-items:center;gap:10px}
+  .web-consent input{width:18px;height:18px;flex-shrink:0;accent-color:var(--ice)}
+  .web-actions{margin-top:8px;gap:18px;flex-wrap:wrap}
+  .web-actions button{cursor:pointer;min-height:44px}
+  .web-actions button:disabled{opacity:.6}
+  .web-consent a,.web-actions a{color:var(--ice-hi);text-decoration:underline;text-underline-offset:3px}
+  .web-status:empty{margin:0}
+  .web-offer :focus-visible{outline:2px solid var(--ice-hi);outline-offset:3px}
+  @media(max-width:720px){.web-offer-row{flex-direction:column;align-items:stretch;gap:16px}.web-actions{gap:12px}}
   :root{
     --bg:#07080A; --bg2:#0C1116; --card:#10161B; --card2:#141C23;
     --line:#1C2A33; --line2:#243541;
@@ -967,6 +987,30 @@
     </div>
   </div>
 </section>
+
+<section id="website" class="web-offer" aria-labelledby="web-offer-title">
+  <div class="wrap">
+    <div class="web-offer-row">
+      <div>
+        <h2 id="web-offer-title">Понравился сайт ВАРГИ?</h2>
+        <p>Я Артем Грязев, создатель этого сайта. Разработаю сайт для твоего проекта — с каталогом, записью или приёмом заявок.</p>
+      </div>
+      <a id="website-request-toggle" class="btn ghost" href="https://t.me/TomMurman" aria-expanded="false" aria-controls="website-request-panel" data-goal="website_request_open">Обсудить сайт с Артемом</a>
+    </div>
+    <div id="website-request-panel" class="web-panel" hidden>
+      <form class="web-form ym-hide-content" data-clarity-mask="true">
+        <label for="web-contact">Как с тобой связаться?</label>
+        <input id="web-contact" name="contact" type="text" required maxlength="100" placeholder="Телефон или @username в Telegram" autocapitalize="off" spellcheck="false">
+        <label for="web-project">Для какого проекта нужен сайт? <small>Необязательно</small></label>
+        <textarea id="web-project" name="project" maxlength="1500" rows="3"></textarea>
+        <label class="web-consent"><input name="consent" type="checkbox" required> <span>Соглашаюсь на обработку данных для ответа на заявку согласно <a href="/privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a>.</span></label>
+        <div class="web-actions"><button class="btn" type="submit">Отправить заявку</button><a href="https://t.me/TomMurman" target="_blank" rel="noopener">Написать Артему в Telegram</a></div>
+      </form>
+      <p class="web-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<script src="/assets/website-request.js" defer></script>
 
 <!-- ===== FOOTER ===== -->
 <footer id="contacts">
