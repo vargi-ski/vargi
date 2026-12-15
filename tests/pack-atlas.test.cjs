@@ -11,8 +11,8 @@ vm.runInContext(html.slice(html.indexOf('const ROSTER ='),html.indexOf('const AT
 const {buildCities}=context.window.VargiAtlas;
 assert.ok(!fs.readFileSync(path.join(root,'assets/geography/pack-atlas.js'),'utf8').includes('"data-count"'),'Do not reuse the site counter hook: it replaces child nodes.');
 const cities=buildCities(context.members);
-assert.equal(context.members.length,31);
-assert.equal(cities.length,17);
+assert.equal(context.members.length,32);
+assert.equal(cities.length,18);
 assert.deepEqual(Array.from(cities.find(c=>c.city==='Оренбург').members,m=>m.name),['Виталий Ильин','Сергей Прокопьев']);
 assert.equal(cities.reduce((sum,c)=>sum+c.members.length,0),context.members.length);
 assert.equal(cities.find(c=>c.city==='Петрозаводск').members.length,6);
@@ -25,10 +25,11 @@ assert.equal(cities.find(c=>c.city==='Долгопрудный').members[0].name
 assert.equal(cities.flatMap(c=>c.members).filter(m=>m.alpha).length,1);
 assert.equal(cities.find(c=>c.members.some(m=>m.alpha)).city,'Воронеж');
 assert.deepEqual(Array.from(cities.find(c=>c.city==='Воронеж').members,m=>m.name),['Артем Грязев','Александр Сучков']);
+assert.deepEqual(Array.from(cities.find(c=>c.city==='Нижний Новгород').members,m=>m.name),['Павел Русяев']);
 const sameCity=buildCities([...context.members,{name:'Тест нового участника',city:'Мурманск'}]);
 assert.equal(sameCity.find(c=>c.city==='Мурманск').members.length,6);
 const newCity=buildCities([...context.members,{name:'Тест нового города',city:'Новый город',mapLocation:{point:[850,300],label:[875,300]}}]);
-assert.equal(newCity.length,18);
+assert.equal(newCity.length,19);
 assert.equal(newCity.find(c=>c.city==='Новый город').members.length,1);
 assert.throws(()=>buildCities([...context.members,{name:'Без города'}]),/Missing verified map city/);
 assert.throws(()=>buildCities([...context.members,{name:'Без координат',city:'Неизвестный город'}]),/Missing verified map city/);
@@ -37,4 +38,4 @@ assert.throws(()=>buildCities([{name:'Некорректная точка',city:
 assert.ok(html.includes('@media(prefers-reduced-motion:reduce){.atlas-beacon'));
 assert.deepEqual(Array.from(context.members.slice(15,19),m=>m.name),['Андрей Лисов','Андрей Касьяненко','Даниил Махов','Виталий Ильин']);
 assert.equal(context.members.find(m=>m.name==='Андрей Касьяненко').rl,'https://russialoppet.ru/athletes/807465/');
-console.log('PASS: 31 actual roster members / 17 cities; Saint Petersburg maps Elena Nikitina and Evelina Sabanova; Kovdor and Vologda mapped; requested expanded roster order; updated RL link; exact wolf counts; missing/new cities validated.');
+console.log('PASS: 32 actual roster members / 18 cities; Saint Petersburg maps Elena Nikitina and Evelina Sabanova; Kovdor and Vologda mapped; requested expanded roster order; updated RL link; exact wolf counts; missing/new cities validated.');

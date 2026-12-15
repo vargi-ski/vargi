@@ -27,11 +27,11 @@ function sectionNames(id) {
   return Array.from(section[1].matchAll(/<h3\b[^>]*>([^<]+)<\/h3>/g), match => match[1].trim());
 }
 
-test('roster has 15 main and 16 expanded athletes, with no duplicate members', () => {
+test('roster has 15 main and 17 expanded athletes, with no duplicate members', () => {
   assert.equal(ROSTER.length, 15);
-  assert.equal(reserve.length, 16);
-  assert.equal(ALL_MEMBERS.length, 31);
-  assert.equal(new Set(names(ALL_MEMBERS)).size, 31);
+  assert.equal(reserve.length, 17);
+  assert.equal(ALL_MEMBERS.length, 32);
+  assert.equal(new Set(names(ALL_MEMBERS)).size, 32);
   assert.deepEqual(names(ALL_MEMBERS), [...names(ROSTER), ...names(reserve)]);
   assert.ok(names(ROSTER).includes(lyudmila));
   assert.ok(!names(ROSTER).includes(polina));
@@ -80,15 +80,15 @@ test('team structured data contains every athlete exactly once', () => {
   const organization = nodes.find(node => node['@type'] === 'SportsOrganization');
   assert.ok(organization, 'SportsOrganization structured data must exist.');
   const members = names(organization.member);
-  assert.equal(members.length, 31);
-  assert.equal(new Set(members).size, 31);
+  assert.equal(members.length, 32);
+  assert.equal(new Set(members).size, 32);
   assert.deepEqual(members.sort(), names(ALL_MEMBERS).sort());
 });
 
 test('displayed tier counts agree with the new roster', () => {
   const notes = Array.from(html.matchAll(/<div class="roster-tier-note">([^<]+)<\/div>/g), match => match[1]);
   assert.equal(notes.filter(note => note.startsWith('15 спортсменов')).length, 3);
-  assert.equal(notes.filter(note => note.startsWith('16 спортсменов')).length, 2);
+  assert.equal(notes.filter(note => note.startsWith('17 спортсменов')).length, 2);
   assert.ok(!notes.some(note => /^(11|12|13) спортсменов/.test(note)));
 });
 
@@ -133,4 +133,34 @@ test('Evelina uses her confirmed RL statistics while preserving FLGR and portrai
   assert.equal(latest.absPlace, 2);
   assert.equal(latest.groupPlace, 1);
   assert.ok(team.includes(member.flgr));
+});
+
+test('Pavel replaces Dmitry in the main roster and keeps a separate result and profile', () => {
+  const name = 'Павел Русяев';
+  const dmitry = 'Дмитрий Меньшаков';
+  const pavel = ROSTER.find(member => member.name === name);
+  assert.equal(pavel.city, 'Нижний Новгород');
+  assert.equal(pavel.rl, 'https://russialoppet.ru/athletes/15186/');
+  assert.equal(ATHLETE_PROFILE_LINKS[name], pavel.rl);
+  assert.ok(fs.statSync(path.join(root, pavel.photo)).size > 0);
+  assert.ok(names(reserve).includes(dmitry));
+  assert.ok(!names(ROSTER).includes(dmitry));
+  assert.equal(WOLF_STATS.find(record => record.name === name).total, 9);
+  assert.equal(RESULTS.find(record => record.athlete === name).time, '2:28:53');
+});
+
+test('race lineups belong to individual races and distinguish plans from unresolved entries', () => {
+  vm.runInContext(fs.readFileSync(path.join(root, 'assets/race-calendar.js'), 'utf8'), context);
+  const programs = context.window.VARGI_RACE_CALENDAR.races.flatMap(race => race.program);
+  const members = new Set(names(ALL_MEMBERS));
+  for (const {lineup} of programs.filter(item => item.lineup)) {
+    const racers = [...lineup.planned, ...lineup.tentative];
+    assert.equal(racers.length, new Set(racers).size);
+    assert.ok(racers.every(name => members.has(name)));
+  }
+  const planFor = file => programs.find(item => item.href.endsWith('/' + file)).lineup;
+  assert.ok(planFor('galich2027.html').tentative.includes('Дмитрий Меньшаков'));
+  assert.ok(planFor('mvtu2027.html').planned.includes('Дмитрий Меньшаков'));
+  assert.equal(planFor('doctorski2027.html').planned.length, 0);
+  assert.ok(planFor('kamcha2027.html').planned.includes('Артем Грязев'));
 });

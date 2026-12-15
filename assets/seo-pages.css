@@ -124,6 +124,8 @@ details p{max-width:820px;padding:0 4px 20px;color:var(--muted)}
 .member-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .member-card{display:flex;flex-direction:column;min-height:280px;padding:24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--card),rgba(10,14,18,.78))}
 .member-role{color:var(--ice);font-family:Oswald,sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.member-identity{display:flex;align-items:center;gap:14px}
+.member-identity img{flex:none;border-radius:8px;object-fit:cover}
 .member-card h3{margin:12px 0 10px;font-size:25px}
 .member-card p{color:var(--muted)}
 .member-card a{margin-top:auto;padding-top:18px;color:var(--ice-hi);font-family:Oswald,sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}

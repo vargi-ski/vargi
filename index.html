@@ -458,6 +458,9 @@
   .calendar-toggle:focus-visible{outline:2px solid var(--ice); outline-offset:3px}
   .calendar-toggle-arrow{font-size:21px; line-height:1; transition:transform .25s ease}
   .calendar-toggle[aria-expanded="true"] .calendar-toggle-arrow{transform:rotate(180deg)}
+  .race-lineup{margin:6px 0 12px;padding:1px 0 1px 10px;border-left:2px solid #365667;color:var(--muted);font-size:14px;line-height:1.55}
+  .race-lineup p{margin:4px 0}
+  .race-lineup strong{display:block;color:var(--ice-hi);font-size:13px}
   .race-program{margin:12px 0 0; padding-left:18px; color:var(--muted); font-size:14px; line-height:1.6}
   .race-program li+li{margin-top:8px}
   .race-program a{color:var(--ice); text-underline-offset:3px; overflow-wrap:anywhere}
@@ -874,14 +877,14 @@
   <div class="wrap">
     <div class="eyebrow">Статистика стаи</div>
     <h2>Стая в <span class="ice">цифрах</span></h2>
-    <p class="lead">Марафоны RussiaLoppet: стили, результаты на 50 км и рекорд по количеству марафонов за сезон. Полумарафоны не включены. Сверено по профилям и протоколам: основной состав — 19 октября 2026; расширенный состав обновлён 13 ноября 2026.</p>
+    <p class="lead">Марафоны RussiaLoppet: стили, результаты на 50 км и рекорд по количеству марафонов за сезон. Полумарафоны не включены. Состав обновлён 15 декабря 2026 года. Результаты приведены по профилям и протоколам серии.</p>
 
     <div class="stats-tier">
       <div class="roster-tier-head"><div class="roster-tier-title">Основной состав</div><div class="roster-tier-note">15 спортсменов · ядро стаи</div></div>
       <div class="wolf-stats-grid" id="wolfStatsMain" aria-label="Статистика основного состава"></div>
     </div>
     <div class="stats-tier collapsible-tier" id="wolfStatsReserveTier" hidden>
-      <div class="roster-tier-head"><div class="roster-tier-title">Расширенный состав</div><div class="roster-tier-note">16 спортсменов · единая стая</div></div>
+      <div class="roster-tier-head"><div class="roster-tier-title">Расширенный состав</div><div class="roster-tier-note">17 спортсменов · единая стая</div></div>
       <div class="wolf-stats-grid" id="wolfStatsReserve" aria-label="Статистика расширенного состава"></div>
     </div>
     <button class="results-toggle" id="statsToggle" type="button" aria-expanded="false" aria-controls="wolfStatsMain wolfStatsReserveTier">
@@ -909,7 +912,7 @@
       </div>
     </div>
     <div class="results-tier collapsible-tier" id="resultsReserveTier" hidden>
-      <div class="roster-tier-head"><div class="roster-tier-title">Расширенный состав</div><div class="roster-tier-note">16 спортсменов</div></div>
+      <div class="roster-tier-head"><div class="roster-tier-title">Расширенный состав</div><div class="roster-tier-note">17 спортсменов</div></div>
       <div class="team-table-wrap">
         <table class="team-table results-table" aria-label="Крайние марафоны расширенного состава">
           <thead><tr><th>Спортсмен</th><th class="center-head">Год</th><th>Марафон</th><th>Время</th><th>Абсолют</th><th>Группа</th><th>В группе</th></tr></thead>
@@ -942,7 +945,7 @@
         </div>
       </div>
     </div>
-    <p class="lead">Календарь RussiaLoppet 2027 · ЦФО и СЗФО. Сверено 15 ноября 2026. Даты и программа могут уточняться. Подробности — по нажатию на старт.</p>
+    <p class="lead">В календаре ВАРГИ — старты ЦФО, СЗФО и Большого кубка Russialoppet. Откройте марафон, чтобы увидеть, кто планирует бежать в каждой гонке. Планы стаи на 15 декабря 2026 года.</p>
     <div class="cal" id="calList"></div>
     <div class="calendar-actions">
       <button class="calendar-toggle" id="calendarToggle" type="button" aria-expanded="false" aria-controls="calList" hidden>
@@ -1040,10 +1043,10 @@
 
 <!-- Для быстрого отката старые image-data-*.js сохранены в репозитории. -->
 <script src="/assets/image-paths.js"></script>
-<script src="/assets/race-calendar.js?v=20261115"></script>
+<script src="/assets/race-calendar.js?v=20261215"></script>
 <script src="/assets/shop-catalog.js?v=20261128-race-hat-light-jacket"></script>
 <script>document.getElementById("heroLogo").src = window.VARGI_IMAGES.i01;</script>
-<script src="assets/geography/pack-atlas.js?v=20261102-saint-petersburg"></script>
+<script src="assets/geography/pack-atlas.js?v=20261215"></script>
 <script>
 /* ============================================================
    DATA — правьте здесь. Вёрстка подхватит автоматически.
@@ -1072,7 +1075,7 @@ const ROSTER = [
   { name:"Елена Богданова", city:"Чупа", role:"Золотой мастер RL", bio:"Карелия, Чупа. 46 марафонов, 6 федеральных округов и 20 регионов России и зарубежья. Победитель Кубка мастеров RL 2026.", photo:window.VARGI_IMAGES.i06, rl:"", soc:"" },
   { name:"Людмила Удалова", city:"Сосногорск", role:"Кандидат в мастера RL", bio:"Сосногорск, Республика Коми. Кандидат в мастера RussiaLoppet. На счету 12 марафонов в 4 федеральных округах и 9 регионах России.", photo:window.VARGI_IMAGES.i07, rl:"https://russialoppet.ru/athletes/18423/", soc:"" },
   { name:"Мария Новоселова", city:"Долгопрудный", role:"Клуб 100 RussiaLoppet", bio:"Золотой мастер RussiaLoppet, участница клубов 50 и 100. 123 марафона, 6 федеральных округов и 21 регион России и зарубежья. Двукратная обладательница Суперкубка Classic RussiaLoppet. Лидер Кубка мастеров RL 2026.", photo:window.VARGI_IMAGES.i08, rl:"https://russialoppet.ru/athletes/15139/", soc:"" },
-  { name:"Дмитрий Меньшаков", city:"Мурманск", role:"Трижды мастер спорта РФ", bio:"Мурманск. Мастер спорта России в трёх дисциплинах: лыжные гонки, спортивное ориентирование и служебное двоеборье.\n19 марафонов, две победы и неоднократные призовые места в RussiaLoppet.", photo:"assets/dmitry-menshakov.webp", rl:"https://russialoppet.ru/athletes/18906/", soc:"" },
+  { name:"Павел Русяев", city:"Нижний Новгород", role:"Победитель марафона «Шижма»", bio:"Нижний Новгород. Девять марафонов RussiaLoppet в четырёх федеральных округах. В 2026 году выиграл «Шижму» и занял второе место в Югорском марафоне классическим стилем.", photo:"assets/pavel-rusyaev.webp", rl:"https://russialoppet.ru/athletes/15186/" },
   { name:"Алексей Мошкин", city:"Ухта", role:"Кандидат в мастера RL", bio:"Ухта, Республика Коми. Кандидат в мастера RussiaLoppet. 13 марафонов; лучший результат — 7-е место на «Шижме КЛ».", photo:window.VARGI_IMAGES.i09, rl:"https://russialoppet.ru/athletes/234609/", soc:"" },
   { name:"Максим Зубцов", city:"Зеленоград", role:"Мастер спорта России", bio:"Мастер спорта России. Расширенный состав сборной России. Бронзовый призёр Чемпионата России и общего зачёта Кубка России. Призёр этапов Кубка России.", photo:window.VARGI_IMAGES.i29, rl:"https://russialoppet.ru/athletes/230038/", soc:"" },
   { name:"Лариса Иванова", city:"Мелиоративный", role:"Кандидат в мастера RL", bio:"Мелиоративный, Республика Карелия. С детства в лыжных гонках, входила в сборную Карелии. Вернулась в спорт в 2021 году; с 2023-го — 7 марафонов RussiaLoppet в 4 федеральных округах. Кандидат в мастера RL.", photo:"assets/larisa-ivanova.webp", rl:"https://russialoppet.ru/athletes/433930/", soc:"" },
@@ -1099,6 +1102,7 @@ const RESERVE_ROSTER = [
   { name:"Семен Замятин", city:"Петрозаводск", record:"8 марафонов RussiaLoppet", photo:"assets/zamyatin-vargi.webp", photoPosition:"left top", rl:"https://russialoppet.ru/athletes/25744/" },
   { name:"Сергей Прокопьев", city:"Оренбург", record:"14 марафонов RussiaLoppet", photo:"assets/sergey-prokopyev-vargi.webp", photoPosition:"center top", rl:"https://russialoppet.ru/athletes/275573/" },
   { name:"Эвелина Сабанова", city:"Санкт-Петербург", record:"2 марафона · Мастер спорта России", photo:"assets/evelina-sabanova-vargi.webp", photoPosition:"center 72%", rl:"https://russialoppet.ru/athletes/28484/", flgr:"https://flgr-results.ru/athletes/204321/" },
+  { name:"Дмитрий Меньшаков", city:"Мурманск", record:"Трижды мастер спорта России · 19 марафонов, две победы в RussiaLoppet", photo:"assets/dmitry-menshakov.webp", rl:"https://russialoppet.ru/athletes/18906/" },
   { join:true }
 ];
 
@@ -1117,6 +1121,7 @@ ROSTER[0].photo = LEADER_SEA_PHOTO;
 // Сергей Прокопьев: data/russialoppet-sergey-prokopyev-2026-11-11.json.
 // Эвелина Сабанова: data/russialoppet-evelina-sabanova-2026-11-13.json; профиль ФЛГР сохранён отдельно.
 const WOLF_STATS = [
+  { name:"Павел Русяев", total:9, skate:8, classic:1, fastest:"1:58:57", fastestEvent:"Деминский марафон", fastestYear:"2026", seasonMax:6, seasonYear:"2026" },
   { name:"Артем Грязев",       skate:45, classic:4, fastest:"1:48:05", fastestEvent:"Деминский марафон",     fastestYear:"2025", seasonMax:15, seasonYear:"2025" },
   { name:"Константин Нечаев",  skate:52, classic:10, fastest:"1:42:23", fastestEvent:"Красногорский марафон", fastestYear:"2006", seasonMax:14, seasonYear:"2025", fastestVerified:false, fastestNote:"Красногорский марафон · 2006; дистанция архива уточняется" },
   { name:"Павел Сарин",        skate:14, classic:3,  fastest:"2:00:07", fastestEvent:"Деминский марафон",     fastestYear:"2025", seasonMax:4,  seasonYear:"2026" },
@@ -1159,6 +1164,7 @@ WOLF_STATS.push(
   {name:"Елена Никитина",skate:12,classic:0,fastest:"2:38:41",fastestEvent:"Деминский марафон",fastestYear:"2022",fastestLabel:"Подтверждённые 50 км",seasonMax:2,seasonNote:"Сезоны 2018, 2024 и 2026"}
 );
 const ATHLETE_PROFILE_LINKS = {
+  "Павел Русяев":"https://russialoppet.ru/athletes/15186/",
   "Эвелина Сабанова":"https://russialoppet.ru/athletes/28484/",
   "Сергей Прокопьев":"https://russialoppet.ru/athletes/275573/",
   "Семен Замятин":"https://russialoppet.ru/athletes/25744/",
@@ -1186,6 +1192,7 @@ const ATHLETE_PROFILE_LINKS = {
 
 // Крайний марафон каждого действующего волка. Места — по протоколам RussiaLoppet.
 const RESULTS = [
+  { year:"2026", athlete:"Павел Русяев", event:"Югорский марафон КЛ", time:"2:28:53", absPlace:2, group:"М40–44", groupPlace:1 },
   {year:"2022",athlete:"Эвелина Сабанова",event:"Токсово Марафон · 34 км",time:"1:58:43",absPlace:2,group:"Ж21–23",groupPlace:1},
   {year:"2026",athlete:"Сергей Прокопьев",event:"Уфимский марафон",time:"3:35:00",absPlace:118,group:"М60–64",groupPlace:5},
   {year:"2026",athlete:"Семен Замятин",event:"Деминский марафон",time:"2:27:11",absPlace:260,group:"М30–34",groupPlace:33},
@@ -1659,6 +1666,7 @@ const el = (t,c)=>{const e=document.createElement(t); if(c)e.className=c; return
       link.target="_blank";
       link.rel="noopener noreferrer";
       line.appendChild(link);
+      window.VARGI_RACE_CALENDAR.appendLineup(line, item.lineup);
       program.appendChild(line);
     });
     body.appendChild(program);
