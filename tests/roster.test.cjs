@@ -19,6 +19,7 @@ const names = members => Array.from(members, member => member.name);
 const lyudmila = 'Людмила Шамшина';
 const polina = 'Полина Сероносова';
 const elena = 'Елена Никитина';
+const maxim = 'Максим Зубцов';
 const profile = 'https://russialoppet.ru/athletes/182505/';
 
 function sectionNames(id) {
@@ -37,7 +38,8 @@ test('roster has 15 main and 17 expanded athletes, with no duplicate members', (
   assert.ok(!names(ROSTER).includes(polina));
   assert.ok(names(reserve).includes(polina));
   assert.ok(!names(reserve).includes(lyudmila));
-  assert.ok(names(reserve).includes(elena));
+  assert.ok(names(ROSTER).includes(elena));
+  assert.ok(names(reserve).includes(maxim));
   const z = reserve.find(member => member.name === "Семен Замятин");
   assert.equal(z.city, "Петрозаводск");
   assert.equal(z.rl, "https://russialoppet.ru/athletes/25744/");
@@ -53,17 +55,21 @@ test('Lyudmila uses the supplied portrait asset and official RussiaLoppet profil
   assert.equal(ATHLETE_PROFILE_LINKS[lyudmila], profile);
 });
 
-test('opening carousel shows Lyudmila instead of Polina', () => {
+test('opening carousel features the current main roster on both sides', () => {
   const match = html.match(/const leftOpening\s*=\s*(\[[^;]+\]);/);
   assert.ok(match, 'Opening carousel order must be declared.');
   const opening = JSON.parse(match[1]);
   assert.ok(opening.includes(lyudmila));
   assert.ok(!opening.includes(polina));
-  for (const name of opening) assert.ok(names(ROSTER).includes(name), name + ' must be in the main roster.');
+  const rightMatch = html.match(/const rightOpening\s*=\s*(\[[^;]+\]);/);
+  assert.ok(rightMatch);
+  const right = JSON.parse(rightMatch[1]);
+  assert.ok(right.includes(elena));
+  for (const name of [...opening, ...right]) assert.ok(names(ROSTER).includes(name), name + ' must be in the main roster.');
 });
 
 test('updated athletes have one statistics record and one results record', () => {
-  for (const name of [lyudmila, polina, elena, "Семен Замятин", "Сергей Прокопьев", "Эвелина Сабанова"]) {
+  for (const name of [lyudmila, polina, elena, maxim, "Семен Замятин", "Сергей Прокопьев", "Эвелина Сабанова"]) {
     assert.equal(WOLF_STATS.filter(record => record.name === name).length, 1, name + ': statistics record');
     assert.equal(RESULTS.filter(record => record.athlete === name).length, 1, name + ': results record');
   }

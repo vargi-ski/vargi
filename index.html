@@ -1077,7 +1077,7 @@ const ROSTER = [
   { name:"Мария Новоселова", city:"Долгопрудный", role:"Клуб 100 RussiaLoppet", bio:"Золотой мастер RussiaLoppet, участница клубов 50 и 100. 123 марафона, 6 федеральных округов и 21 регион России и зарубежья. Двукратная обладательница Суперкубка Classic RussiaLoppet. Лидер Кубка мастеров RL 2026.", photo:window.VARGI_IMAGES.i08, rl:"https://russialoppet.ru/athletes/15139/", soc:"" },
   { name:"Павел Русяев", city:"Нижний Новгород", role:"Победитель марафона «Шижма»", bio:"Нижний Новгород. Девять марафонов RussiaLoppet в четырёх федеральных округах. В 2026 году выиграл «Шижму» и занял второе место в Югорском марафоне классическим стилем.", photo:"assets/pavel-rusyaev.webp", rl:"https://russialoppet.ru/athletes/15186/" },
   { name:"Алексей Мошкин", city:"Ухта", role:"Кандидат в мастера RL", bio:"Ухта, Республика Коми. Кандидат в мастера RussiaLoppet. 13 марафонов; лучший результат — 7-е место на «Шижме КЛ».", photo:window.VARGI_IMAGES.i09, rl:"https://russialoppet.ru/athletes/234609/", soc:"" },
-  { name:"Максим Зубцов", city:"Зеленоград", role:"Мастер спорта России", bio:"Мастер спорта России. Расширенный состав сборной России. Бронзовый призёр Чемпионата России и общего зачёта Кубка России. Призёр этапов Кубка России.", photo:window.VARGI_IMAGES.i29, rl:"https://russialoppet.ru/athletes/230038/", soc:"" },
+  { name:"Елена Никитина", city:"Санкт-Петербург", role:"12 марафонов RussiaLoppet", bio:"Участница марафонов в трёх федеральных округах и семи регионах России. На Дёминском марафоне в 2022 году прошла 50 км за 2:38:41.", photo:"assets/elena-nikitina.webp", photoPosition:"center top", rl:"https://russialoppet.ru/athletes/28493/" },
   { name:"Лариса Иванова", city:"Мелиоративный", role:"Кандидат в мастера RL", bio:"Мелиоративный, Республика Карелия. С детства в лыжных гонках, входила в сборную Карелии. Вернулась в спорт в 2021 году; с 2023-го — 7 марафонов RussiaLoppet в 4 федеральных округах. Кандидат в мастера RL.", photo:"assets/larisa-ivanova.webp", rl:"https://russialoppet.ru/athletes/433930/", soc:"" },
   { name:"Алексей Кондратьев", city:"Петрозаводск", role:"Кандидат в мастера RL", bio:"Петрозаводск. Кандидат в мастера RussiaLoppet. 19 марафонов в 2 федеральных округах и 5 регионах России.", photo:"assets/alexey-kondratyev.webp", rl:"https://russialoppet.ru/athletes/530678/", soc:"" },
   { name:"Людмила Шамшина", city:"Петрозаводск", role:"Золотой мастер RL", bio:"Петрозаводск. Золотой мастер RussiaLoppet. 34 марафона в 6 федеральных округах и 18 регионах России. Третье место в Кубке мастеров RL 2026.", photo:"assets/lyudmila-shamshina.webp", rl:"https://russialoppet.ru/athletes/182505/", soc:"" },
@@ -1098,7 +1098,7 @@ const RESERVE_ROSTER = [
   {"name":"Алексей Карасев","city":"Мурманск","record":"27 марафонов · Золотой мастер RL","photo":"","rl":"https://russialoppet.ru/athletes/19727/"},
   {name:"Максим Устинов",city:"Вологда",record:"20 марафонов RussiaLoppet",photo:"assets/maxim-ustinov.jpg",rl:"https://russialoppet.ru/athletes/18911/"},
   { name:"Полина Сероносова", city:"Петрозаводск", record:"16 марафонов · Кандидат в мастера RL", photo:"assets/polina-seronosova.webp", rl:"https://russialoppet.ru/athletes/29562/" },
-  { name:"Елена Никитина", city:"Санкт-Петербург", record:"12 марафонов RussiaLoppet", photo:"assets/elena-nikitina.webp", photoPosition:"center top", rl:"https://russialoppet.ru/athletes/28493/" },
+  { name:"Максим Зубцов", city:"Зеленоград", record:"Мастер спорта России · 8 марафонов RussiaLoppet", bio:"Мастер спорта России. Расширенный состав сборной России. Бронзовый призёр Чемпионата России и общего зачёта Кубка России. Призёр этапов Кубка России.", photo:window.VARGI_IMAGES.i29, rl:"https://russialoppet.ru/athletes/230038/", soc:"" },
   { name:"Семен Замятин", city:"Петрозаводск", record:"8 марафонов RussiaLoppet", photo:"assets/zamyatin-vargi.webp", photoPosition:"left top", rl:"https://russialoppet.ru/athletes/25744/" },
   { name:"Сергей Прокопьев", city:"Оренбург", record:"14 марафонов RussiaLoppet", photo:"assets/sergey-prokopyev-vargi.webp", photoPosition:"center top", rl:"https://russialoppet.ru/athletes/275573/" },
   { name:"Эвелина Сабанова", city:"Санкт-Петербург", record:"2 марафона · Мастер спорта России", photo:"assets/evelina-sabanova-vargi.webp", photoPosition:"center 72%", rl:"https://russialoppet.ru/athletes/28484/", flgr:"https://flgr-results.ru/athletes/204321/" },
@@ -1285,9 +1285,9 @@ const el = (t,c)=>{const e=document.createElement(t); if(c)e.className=c; return
   const wrap = $("#pack");
   const alpha = ROSTER.find(r=>r.alpha);
   const allPack = ROSTER.filter(r=>!r.alpha);
-  // Стартовая формация: Константин — Людмила — Вожак — Максим — Павел.
+  // Стартовая формация: Константин — Людмила — Вожак — Елена — Павел.
   // Остальной состав остаётся в круговой прокрутке между правой и левой группами.
-  const rightOpening = ["Максим Зубцов","Павел Сарин"];
+  const rightOpening = ["Елена Никитина","Павел Сарин"];
   const leftOpening = ["Константин Нечаев","Людмила Шамшина"];
   const openingNames = new Set([...rightOpening,...leftOpening]);
   const byName = new Map(allPack.map(r=>[r.name,r]));
@@ -1304,7 +1304,7 @@ const el = (t,c)=>{const e=document.createElement(t); if(c)e.className=c; return
     const profileLabel = r.profileLabel || "RussiaLoppet";
     const loading = r.alpha ? "eager" : "lazy";
     const photo = r.photo
-      ? `<img src="${r.photo}" alt="${r.name}" loading="${loading}" decoding="async">`
+      ? `<img src="${r.photo}" alt="${r.name}" loading="${loading}" decoding="async"${r.photoPosition ? ` style="object-position:${r.photoPosition}"` : ""}>`
       : (r.alpha ? "ФОТО ВОЖАКА" : "ФОТО");
     const inner = r.photo && profileUrl
       ? `<a class="athlete-photo" href="${profileUrl}" target="_blank" rel="noopener noreferrer" aria-label="Открыть профиль ${profileLabel}: ${r.name}" title="Профиль ${profileLabel}">${photo}</a>`
@@ -1348,8 +1348,8 @@ const el = (t,c)=>{const e=document.createElement(t); if(c)e.className=c; return
   // сколько боковых волков показывать с КАЖДОЙ стороны (desktop 2+2, планшет 1+1)
   function perSide(){ return innerWidth>=1024 ? 2 : innerWidth>=680 ? 1 : 0; }
 
-  // старт: первый волк пула (Максим) показывается ПЕРВЫМ СПРАВА от вожака.
-  // левую группу занимают волки, идущие перед ним по кругу.
+  // Стартовая позиция — первая карточка справа от вожака.
+  // Слева видны предыдущие участники карусели.
   let start = 0;
   let mobileIndex = 0;
   function render(){
