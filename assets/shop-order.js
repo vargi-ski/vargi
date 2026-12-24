@@ -88,7 +88,13 @@
       document.getElementById('draftStatus').textContent = 'Браузер запретил сохранение черновика. Не закрывайте и не обновляйте эту вкладку до отправки заявки.';
     }
   }
-  function preorderTiming(product) { return product.preorderRelease ? 'плановая дата выпуска — ' + product.preorderRelease : product.preorderLeadTime ? 'срок — ' + product.preorderLeadTime : 'срок согласуем при подтверждении заказа'; }
+  function preorderTerms(products) {
+    var preorders = products.filter(function (product) { return product.preorder; });
+    if (!preorders.length) return '';
+    var policy = window.VARGI_SHOP_PREORDER;
+    var batchNotes = new Set(preorders.map(function (product) { return product.batchNote; }).filter(Boolean));
+    return [policy.timing].concat(Array.from(batchNotes), policy.deposit).join(' ');
+  }
   function stockTotal(product) { return Object.values(product.stock || {}).reduce(function (sum, value) { return sum + value; }, 0); }
   function quantityFor(row) {
     var value = row.querySelector('.quantity').valueAsNumber;
@@ -119,9 +125,9 @@
       quantityInput.setCustomValidity('');
       quantityInput.max = product.stock ? (!helpSize && size ? product.stock[size] || 0 : stockTotal(product)) : 99;
       if (product.stock && quantitiesByProduct[product.id] > stockTotal(product)) {
-        quantityInput.setCustomValidity('Всего этой модели в наличии ' + stockTotal(product) + ' шт. Уменьшите количество в заказе.');
+        quantityInput.setCustomValidity('По указанным остаткам доступно ' + stockTotal(product) + ' шт. этой модели. Уменьшите количество в заказе.');
       } else if (product.stock && !helpSize && size && quantitiesBySize[product.id + ':' + size] > product.stock[size]) {
-        quantityInput.setCustomValidity('Размер ' + size + ': в наличии ' + product.stock[size] + ' шт. с учётом всех строк заказа.');
+        quantityInput.setCustomValidity('Для размера ' + size + ' по указанным остаткам доступно ' + product.stock[size] + ' шт. с учётом всех строк заказа.');
       }
       if (!quantityInput.validity.valid) valid = false;
       row.querySelector('legend').textContent = 'Товар ' + (index + 1);
@@ -143,11 +149,11 @@
     photo.style.backgroundColor = product.bg || '#0b1015';
     row.querySelector('.product-material').textContent = product.material || product.shortDesc || product.desc;
     row.querySelector('.stock-note').textContent = product.preorder
-      ? (product.preorderRelease ? 'Доступен предзаказ. Плановая дата выпуска — ' + product.preorderRelease + '.' : product.preorderLeadTime ? 'Товар закончился. Возможен предзаказ. Срок — ' + product.preorderLeadTime + '.' : 'Доступен предзаказ. Размер и срок согласуем при подтверждении заказа.') + ' При предзаказе — предоплата 50% стоимости товара.'
-      : 'В наличии: ' + Object.entries(product.stock || {}).filter(function (entry) { return entry[1] > 0; }).map(function (entry) { return entry[0] + ' — ' + entry[1] + ' шт.'; }).join(' · ');
+      ? 'Доступен предзаказ. ' + preorderTerms([product])
+      : 'Остатки на 22 сентября 2026 года: ' + Object.entries(product.stock || {}).filter(function (entry) { return entry[1] > 0; }).map(function (entry) { return entry[0] + ' — ' + entry[1] + ' шт.'; }).join(' · ') + '. Наличие подтвердим при обработке заявки.';
     var isCap = product.sizeKind === 'cap';
     var customSize = usesCustomSize(product);
-    row.querySelector('.size-label span').textContent = isCap ? 'Обхват головы, см' : customSize ? 'Ваш размер (или заполните мерки ниже)' : 'Размер в наличии';
+    row.querySelector('.size-label span').textContent = isCap ? 'Обхват головы, см' : customSize ? 'Ваш размер (или заполните мерки ниже)' : 'Размер';
     var sizeSelect = row.querySelector('.size');
     var customSizeInput = row.querySelector('.custom-size');
     sizeSelect.replaceChildren();
@@ -157,7 +163,7 @@
     Object.entries(product.stock || {}).forEach(function (entry) {
       if (entry[1] <= 0) return;
       var option = document.createElement('option');
-      option.value = entry[0]; option.textContent = entry[0] + ' — ' + entry[1] + ' шт. в наличии';
+      option.value = entry[0]; option.textContent = entry[0] + ' — ' + entry[1] + ' шт.';
       sizeSelect.appendChild(option);
     });
     sizeSelect.hidden = customSize; sizeSelect.disabled = customSize; sizeSelect.required = !customSize;
@@ -185,7 +191,7 @@
     catalog.forEach(function (p) {
       var option = document.createElement('option');
       option.value = p.id;
-      option.textContent = p.name + ' · ' + p.price + (p.preorder ? ' · предзаказ, предоплата 50%, ' + preorderTiming(p) : '');
+      option.textContent = p.name + ' · ' + p.price + (p.preorder ? ' · предзаказ' : '');
       select.appendChild(option);
     });
     if (catalog.some(function (p) { return p.id === productId; })) select.value = productId;
@@ -243,13 +249,17 @@
     var lines = order.map(function (line, index) {
       var sizeLabel = line.product.sizeKind === 'cap' ? 'обхват головы' : 'размер';
       var sizeText = line.product.sizeKind === 'cap' && /^\d+(?:[.,]\d+)?$/.test(line.size) ? line.size + ' см' : line.size;
-      return (index + 1) + '. ' + line.product.name + ' — ' + sizeLabel + ': ' + sizeText + (line.measurements.length ? '; мерки — ' + line.measurements.join(', ') : '') + '; ' + line.quantity + ' шт. × ' + rub(line.product.basePrice) + ' = ' + rub(line.product.basePrice * line.quantity) + (line.product.preorder ? '; ПРЕДЗАКАЗ, ' + preorderTiming(line.product) + '; предоплата 50% стоимости товара после подтверждения заказа' : '; наличие подтвердим при обработке заявки');
+      return (index + 1) + '. ' + line.product.name + ' — ' + sizeLabel + ': ' + sizeText + (line.measurements.length ? '; мерки — ' + line.measurements.join(', ') : '') + '; ' + line.quantity + ' шт. × ' + rub(line.product.basePrice) + ' = ' + rub(line.product.basePrice * line.quantity) + (line.product.preorder ? '. Доступен предзаказ.' : '. Наличие подтвердим при обработке заявки.');
     });
-    var message = ['ЗАКАЗ ЭКИПИРОВКИ ВАРГИ', '', lines.join('\n'), '', 'Стоимость товаров: ' + rub(total) + '.', 'Цены фиксированные. Доставка не включена и рассчитывается отдельно. Наличие, доставка и оплата — после согласования.', '', 'Комментарий к заказу (если нужен):'].join('\n');
+    var terms = preorderTerms(order.map(function (line) { return line.product; }));
+    var orderDetails = lines.join('\n') + (terms ? '\n\nУсловия предзаказа\n' + terms : '');
+    var message = ['ЗАКАЗ ЭКИПИРОВКИ ВАРГИ', '', orderDetails, '', 'Стоимость товаров: ' + rub(total) + '.', 'Цены фиксированные. Доставка не включена и рассчитывается отдельно. Наличие, доставка и оплата — после согласования.', '', 'Комментарий к заказу (если нужен):'].join('\n');
     if (message.length > 6000) { error.textContent = 'Сократите описание размеров и повторите оформление.'; error.hidden = false; return; }
     if (lastMessage && message !== lastMessage && !window.confirm('Состав заказа изменился. Контакты в форме потребуется заполнить заново. Обновить заказ?')) return;
     var summary = document.getElementById('summaryItems'); summary.replaceChildren();
     lines.forEach(function (line) { var li = document.createElement('li'); li.textContent = line; summary.appendChild(li); });
+    document.getElementById('summaryPreorderTerms').textContent = terms;
+    document.getElementById('summaryPreorder').hidden = !terms;
     document.getElementById('summaryTotal').textContent = 'Товары: ' + rub(total);
     var url = new URL(formBase);
     url.searchParams.set('theme', 'dark');

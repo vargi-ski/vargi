@@ -2,6 +2,7 @@
   'use strict';
   const catalog = window.VARGI_SHOP || [];
   const categories = window.VARGI_SHOP_CATEGORIES || [];
+  const preorder = window.VARGI_SHOP_PREORDER;
   const $ = id => document.getElementById(id);
   const escape = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const dialog = $('productDialog');
@@ -25,28 +26,27 @@
     return Boolean(product.available && (!product.stock || Object.values(product.stock).some(quantity => quantity > 0)));
   }
   function availability(product) {
-    if (product.preorder && (product.preorderRelease || !product.preorderLeadTime)) return 'Доступен предзаказ';
-    if (!inStock(product)) return product.preorder ? 'Товар закончился · доступен предзаказ' : 'Товар закончился';
-    return 'В наличии';
+    if (product.preorder) return 'Доступен предзаказ';
+    return inStock(product) ? 'В наличии' : 'Товар закончился';
   }
   function timing(product) {
     if (!product.preorder) return '';
-    const schedule = product.preorderRelease ? 'Плановый выпуск — ' + product.preorderRelease + '.' : product.preorderLeadTime ? 'Срок предзаказа — ' + product.preorderLeadTime + '.' : 'Размер и срок согласуем при подтверждении заказа.';
-    return schedule + ' При предзаказе — предоплата 50% стоимости товара.';
+    return [product.batchNote, preorder.timing, preorder.deposit].filter(Boolean).join(' ');
   }
   function productCard(product) {
     const sizes = Object.entries(product.stock || {}).filter(([, quantity]) => quantity > 0);
     const soldOutSizes = Object.entries(product.stock || {}).filter(([, quantity]) => quantity === 0);
+    const terms = timing(product);
     return '<a class="product-card" data-product="' + escape(product.id) + '" href="' + escape(productUrl(product.id)) + '">' +
       '<div class="card-photo"><img src="' + escape(product.img) + '" alt="' + escape(product.name) + '" loading="lazy" decoding="async"></div>' +
-      '<div class="card-info"><p class="availability' + (!inStock(product) && !product.preorderRelease && (!product.preorder || product.preorderLeadTime) ? ' availability--sold-out' : '') + '">' + escape(availability(product)) + '</p>' +
+      '<div class="card-info"><p class="availability' + (!inStock(product) && !product.preorder ? ' availability--sold-out' : '') + '">' + escape(availability(product)) + '</p>' +
       '<h3>' + escape(product.name) + '</h3>' +
       '<div class="card-description">' + (product.shortDesc || product.desc) + '</div>' +
       (product.material ? '<p class="card-material">Состав: ' + escape(product.material) + '</p>' : '') +
       '<div class="card-stock">' +
       (inStock(product) && sizes.length ? '<p>Размеры в наличии:</p><div class="card-sizes">' + sizes.map(([size, quantity]) => '<span>' + escape(size) + ' · ' + quantity + ' шт.</span>').join('') + '</div>' : '') +
       (soldOutSizes.length ? '<p class="card-sold-out-sizes">Закончились: ' + soldOutSizes.map(([size]) => escape(size)).join(', ') + '.</p>' : '') +
-      (timing(product) ? '<p class="card-timing">' + escape(timing(product)) + '</p>' : '') +
+      (terms ? '<p class="card-timing">' + escape(terms) + '</p>' : '') +
       '</div><div class="card-foot"><span class="card-price">' + escape(product.price) + '</span><span class="card-more">Подробнее ↗</span></div></div></a>';
   }
   function openProduct(product) {
@@ -63,7 +63,7 @@
     $('detailMaterial').textContent = product.material ? 'Состав: ' + product.material : '';
     $('detailMaterial').hidden = !product.material;
     $('detailTiming').textContent = timing(product);
-    $('detailTiming').hidden = !timing(product);
+    $('detailTiming').hidden = !product.preorder;
     const sizes = Object.entries(product.stock || {}).filter(([, quantity]) => quantity > 0);
     $('detailStock').hidden = !inStock(product) || sizes.length === 0;
     $('detailStock').innerHTML = sizes.length ? '<p>Размеры в наличии — нажмите, чтобы заказать:</p><div class="sizes">' + sizes.map(([size, quantity]) => '<a href="' + escape(orderUrl(product, size)) + '" aria-label="Заказать размер ' + escape(size) + '">' + escape(size) + ' · ' + quantity + ' шт.</a>').join('') + '</div>' : '';

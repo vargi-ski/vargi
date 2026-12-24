@@ -1,4 +1,9 @@
 // Shared catalogue for the storefront and order builder. Fixed prices; stock as of 2026-09-22.
+window.VARGI_SHOP_PREORDER = {
+  timing: 'Изготовление — ориентировочно 1–2 месяца после набора партии.',
+  deposit: 'Предоплата — 50% после подтверждения заказа.'
+};
+
 window.VARGI_SHOP = [
   {
     "name": "Футболка «Классика»",
@@ -113,7 +118,6 @@ window.VARGI_SHOP = [
     "basePrice": 2500,
     "sizeKind": "cap",
     "preorder": true,
-    "preorderLeadTime": "1 месяц",
     "category": "caps"
   },
   {
@@ -128,7 +132,6 @@ window.VARGI_SHOP = [
     "basePrice": 2500,
     "sizeKind": "cap",
     "preorder": true,
-    "preorderLeadTime": "1 месяц",
     "category": "caps"
   },
   {
@@ -141,7 +144,7 @@ window.VARGI_SHOP = [
     "basePrice": 13900,
     "sizeKind": "clothing",
     "preorder": true,
-    "preorderRelease": "конец ноября 2026",
+    "batchNote": "Для запуска партии обычно нужно 7–8 заказов на гоночные костюмы.",
     "category": "racing"
   },
   {
@@ -184,8 +187,8 @@ window.VARGI_SHOP = [
   },
   {
     "name": "Бафф ВАРГИ",
-    "desc": "Зимний аксессуар. Дата выхода пока не объявлена.",
-    "price": "Скоро",
+    "desc": "Цену и наличие уточним по запросу.",
+    "price": "По запросу",
     "img": "",
     "soon": true,
     "id": "hat-buff",

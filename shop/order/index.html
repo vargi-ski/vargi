@@ -18,23 +18,23 @@
 <body>
   <header><div class="wrap header-row"><a class="brand" href="/" aria-label="ВАРГИ — главная"><img src="/assets/vargi-rune.svg" width="32" height="32" alt=""><span class="vargi-wordmark">В<span class="vargi-letter-ice">А</span>Р<span class="vargi-letter-ice">Г</span>И</span></a><a href="/shop/">К товарам</a></div></header>
   <main class="wrap">
-    <div class="intro"><p class="eyebrow">Магазин стаи</p><h1>Твой заказ.<br><span>Твой характер.</span></h1><p>Выберите товары и оставьте заявку. Подтвердим наличие, согласуем доставку и оплату по почте.</p><div class="notice">При предзаказе — предоплата 50% стоимости товара после подтверждения заказа.</div></div>
+    <div class="intro"><p class="eyebrow">Магазин стаи</p><h1>Твой заказ.<br><span>Твой характер.</span></h1><p>Выберите товары и оставьте заявку. Подтвердим наличие, согласуем доставку и оплату по почте.</p></div>
     <noscript><p class="notice">Для выбора товаров включите JavaScript или <a href="/contact/">напишите нам</a>.</p></noscript>
     <form id="orderBuilder" hidden>
       <h2>1. Выберите экипировку</h2>
-      <p class="hint">Выберите товар и укажите размер или помощь с подбором. Для гоночной шапочки укажите обхват головы в сантиметрах. Для пуховика или костюма вместо буквенного размера можно указать мерки. Если нужны разные размеры, добавьте каждый отдельным товаром. Остатки на 22 сентября 2026; наличие подтвердим при обработке заявки.</p>
+      <p class="hint">Выберите товар и укажите размер или помощь с подбором. Для гоночной шапочки укажите обхват головы в сантиметрах. Для пуховика или костюма вместо буквенного размера можно указать мерки. Если нужны разные размеры, добавьте каждый отдельным товаром.</p>
       <p id="draftStatus" class="hint" role="status">Черновик сохраняется только в этой вкладке, если браузер разрешает хранение.</p>
       <button class="text-button" type="button" id="resetOrder">Начать новый заказ</button>
       <div id="orderItems"></div>
       <button class="button secondary add-item" type="button" id="addItem">+ Добавить ещё товар</button>
-      <div class="total-panel"><div><span>Стоимость товаров</span><strong id="orderTotal" aria-live="polite"></strong></div><p>Для товаров по предзаказу — предоплата 50% стоимости. Цены фиксированные. Доставка рассчитывается отдельно и согласуется до оплаты.</p></div>
+      <div class="total-panel"><div><span>Стоимость товаров</span><strong id="orderTotal" aria-live="polite"></strong></div><p>Цены фиксированные. Доставка рассчитывается отдельно и согласуется до оплаты.</p></div>
       <p id="orderError" class="error" role="alert" hidden></p>
       <button class="button primary full" type="submit">Продолжить оформление →</button>
       <p class="hint">На следующем шаге — имя, почта для ответа, телефон для связи и город доставки. Телефон обязателен для оформления заказа.</p>
     </form>
     <section id="orderCheckout" aria-labelledby="checkoutHeading" hidden>
       <div class="step-head"><h2 id="checkoutHeading" tabindex="-1">2. Отправьте заявку</h2><button class="text-button" type="button" id="editOrder">Изменить товары</button></div>
-      <div class="order-summary"><ul id="summaryItems"></ul><strong id="summaryTotal"></strong><p>Для товаров по предзаказу — предоплата 50% стоимости. Доставка рассчитывается отдельно. Наличие и окончательную сумму подтвердим по почте до оплаты.</p></div>
+      <div class="order-summary"><ul id="summaryItems"></ul><p id="summaryPreorder" hidden><b>Условия предзаказа</b><br><span id="summaryPreorderTerms"></span></p><strong id="summaryTotal"></strong><p>Доставка рассчитывается отдельно. Наличие и окончательную сумму подтвердим по почте до оплаты.</p></div>
       <p class="hint">Проверьте состав заказа в форме, укажите контакты и нажмите «Оформить заказ».</p>
       <div class="form-shell"><iframe id="orderForm" title="Контакты покупателя и отправка заказа" name="ya-form-6aad189e84227c2dd4dbd7a6" width="650" height="980" referrerpolicy="no-referrer"></iframe></div>
       <p class="hint">Форма не открылась? <a id="openOrderForm" href="https://forms.yandex.ru/u/6aad189e84227c2dd4dbd7a6?theme=dark" target="_blank" rel="noopener noreferrer">Открыть отдельно →</a></p>
@@ -70,8 +70,8 @@
       </div>
     </fieldset>
   </template>
-  <script src="/assets/shop-catalog.js?v=20261128-race-hat-light-jacket"></script>
-  <script src="/assets/shop-order.js?v=20261128-race-hat-light-jacket"></script>
+  <script src="/assets/shop-catalog.js?v=20261224-preorder"></script>
+  <script src="/assets/shop-order.js?v=20261224-preorder"></script>
   <script src="https://forms.yandex.ru/_static/embed.js" defer></script>
 </body>
 </html>

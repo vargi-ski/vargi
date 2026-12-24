@@ -4,6 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const {parseMeasurement, resolveSize, readDraft} = require('../assets/shop-order.js');
+const catalogWindow = {};
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../assets/shop-catalog.js'),'utf8'),{window:catalogWindow});
+const products = Object.fromEntries(catalogWindow.VARGI_SHOP.map(product => [product.id, product]));
 const preorder = {id:'warmup-suit',preorder:true,sizeKind:'clothing'};
 const stock = {id:'shirt-classic',sizeKind:'clothing',stock:{M:2}};
 const cap = {id:'cap',preorder:true,sizeKind:'cap'};
@@ -64,8 +67,8 @@ function checkoutFixture(order = [{product:{...stock,name:'Тестовая фу
   const source=fs.readFileSync(path.join(__dirname,'../assets/shop-order.js'),'utf8');
   const elements=new Map();
   const get=id=>{
-    if(!elements.has(id))elements.set(id,{hidden:false,textContent:'',events:{},srcWrites:[],srcRemovals:0,
-      addEventListener(type,fn){this.events[type]=fn;},replaceChildren(){},appendChild(){},focus(){},scrollIntoView(){},
+    if(!elements.has(id))elements.set(id,{hidden:false,textContent:'',events:{},srcWrites:[],srcRemovals:0,children:[],
+      addEventListener(type,fn){this.events[type]=fn;},replaceChildren(){this.children=[];},appendChild(child){this.children.push(child);},focus(){},scrollIntoView(){},
       set src(value){this._src=value;this.srcWrites.push(value);},get src(){return this._src;},
       removeAttribute(name){if(name==='src'){delete this._src;this.srcRemovals++;}}
     });
@@ -79,7 +82,7 @@ function checkoutFixture(order = [{product:{...stock,name:'Тестовая фу
     return {line,querySelector:selector=>fields[selector],querySelectorAll:selector=>selector==='.measurement' ? inputs : []};
   });
   let confirmed=true;
-  const root={confirm:()=>confirmed};
+  const root={...catalogWindow,confirm:()=>confirmed};
   const builder=get('builder');
   const scope=vm.createContext({URL,window:root,root,document:{getElementById:get,createElement:()=>({})},
     builder,checkout:get('checkout'),items:{replaceChildren(){},querySelector:()=>({focus(){}})},
@@ -89,7 +92,7 @@ function checkoutFixture(order = [{product:{...stock,name:'Тестовая фу
     clearErrors(){},remember(){},refresh(){},initialItem(){},showError(){throw Error('unexpected validation failure');}
   });
   vm.runInContext(source.slice(source.indexOf('  function measurementsFor('),source.indexOf('  function clearErrors(')),scope);
-  vm.runInContext(source.slice(source.indexOf('  function preorderTiming('),source.indexOf('  function stockTotal(')),scope);
+  vm.runInContext(source.slice(source.indexOf('  function preorderTerms('),source.indexOf('  function stockTotal(')),scope);
   vm.runInContext(source.slice(source.indexOf("  builder.addEventListener('submit'"),source.indexOf('  function initialItem()')),scope);
   const resetStart=source.indexOf("  document.getElementById('resetOrder').addEventListener");
   vm.runInContext(source.slice(resetStart,source.indexOf('\n  ready = true;',resetStart)),scope);
@@ -118,9 +121,6 @@ test('cancelling a new order keeps the existing contact form',()=>{
 });
 
 test('race hat and light training jacket reach the shop form together with measured sizes and the correct total',()=>{
-  const ctx={window:{}};
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../assets/shop-catalog.js'),'utf8'),ctx);
-  const products=Object.fromEntries(ctx.window.VARGI_SHOP.map(product=>[product.id,product]));
   const hat=products['race-hat'], jacket=products['light-training-jacket'];
   assert.ok(hat?.preorder && !hat.soon);
   assert.ok(jacket?.preorder && !jacket.soon);
@@ -138,4 +138,37 @@ test('race hat and light training jacket reach the shop form together with measu
   assert.match(message,/1 шт\. × 15000 ₽ = 15000 ₽/);
   assert.match(message,/Стоимость товаров: 16450 ₽/);
   assert.equal(products['down-jacket'].basePrice,18000);
+});
+
+test('checkout and Yandex Forms show the next batch terms once and only for the applicable items', () => {
+  const suit = products['race-suit'];
+  const cap = products['cap-classic'];
+  const shirt = products['shirt-classic'];
+  const {timing, deposit} = catalogWindow.VARGI_SHOP_PREORDER;
+  assert.match(timing, /1–2 месяца после набора партии/);
+  assert.match(deposit, /50% после подтверждения заказа/);
+  assert.match(suit.batchNote, /7–8 заказов на гоночные костюмы/);
+
+  for (const [order, expectedTerms] of [
+    [[shirt], []],
+    [[cap], [timing, deposit]],
+    [[shirt, suit, cap, suit], [timing, suit.batchNote, deposit]],
+  ]) {
+    const form = checkoutFixture(order.map(product => ({product, size:product.sizeKind === 'cap' ? '58' : 'M'})));
+    form.submit();
+    const frame = new URL(form.get('orderForm').src);
+    const message = new URL(form.get('openOrderForm').href).searchParams.get('message');
+    assert.equal(frame.searchParams.get('message'), message);
+    assert.equal(form.get('summaryPreorder').hidden, !expectedTerms.length);
+    assert.equal(form.get('summaryPreorderTerms').textContent, expectedTerms.join(' '));
+    for (const term of [timing, deposit, suit.batchNote]) {
+      assert.equal(message.split(term).length - 1, expectedTerms.includes(term) ? 1 : 0);
+    }
+    const items = form.get('summaryItems').children;
+    assert.equal(items.length, order.length);
+    items.forEach((item, index) => {
+      assert.ok(message.includes(item.textContent));
+      assert.equal(item.textContent.includes('Доступен предзаказ.'), Boolean(order[index].preorder));
+    });
+  }
 });
